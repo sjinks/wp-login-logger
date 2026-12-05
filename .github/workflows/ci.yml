@@ -58,11 +58,11 @@ jobs:
         id: coverage
         run: |
           if [ "${{ matrix.config.coverage }}" = "yes" ]; then
-            echo "::set-output name=coverage::pcov"
-            echo '::set-output name=ini::pcov.directory=inc, pcov.exclude="~/(vendor|tests|node_modules)/~"'
+            echo "coverage=pcov" >> "$GITHUB_OUTPUT"
+            echo 'ini=pcov.directory=inc, pcov.exclude="~/(vendor|tests|node_modules)/~"' >> "$GITHUB_OUTPUT"
           else
-            echo "::set-output name=coverage::none"
-            echo "::set-output name=ini::opcache.enable_cli=1, opcache.jit=tracing, opcache.jit_buffer_size=64M"
+            echo "coverage=none" >> "$GITHUB_OUTPUT"
+            echo "ini=opcache.enable_cli=1, opcache.jit=tracing, opcache.jit_buffer_size=64M" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Set up PHP

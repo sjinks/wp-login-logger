@@ -121,7 +121,7 @@ final class Admin {
 	}
 
 	/**
-	 * @global WP_List_Rable $wp_list_table
+	 * @global WP_List_Table $wp_list_table
 	 */
 	public function load_login_log_page(): void {
 		global $wp_list_table;

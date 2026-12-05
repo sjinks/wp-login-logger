@@ -59,12 +59,12 @@ final class SessionTable extends WP_List_Table {
 	}
 
 	/**
-	 * @param (string|int)[] $item
-	 * @psalm-param PreparedSessionUnformatted $item
+	 * @param mixed $item
 	 * @param string $column_name
 	 * @return string
 	 */
 	protected function column_default( $item, $column_name ) {
+		/** @var PreparedSessionUnformatted $item */
 		return esc_html( (string) $item[ $column_name ] );
 	}
 

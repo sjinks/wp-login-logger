@@ -70,12 +70,12 @@ final class LoginTable extends WP_List_Table {
 	}
 
 	/**
-	 * @param string[] $item
-	 * @psalm-param LoginLogEntry $item
+	 * @param mixed $item
 	 * @param string $column_name
 	 * @return string
 	 */
 	protected function column_default( $item, $column_name ) {
+		/** @var LoginLogEntry $item */
 		return esc_html( $item[ $column_name ] );
 	}
 

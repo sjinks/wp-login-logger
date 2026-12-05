@@ -12,7 +12,7 @@
 	>
 	<testsuites>
 		<testsuite name="Tests">
-			<directory prefix="test-" suffix=".php">./tests/</directory>
+			<directory prefix="test_" suffix=".php">./tests/</directory>
 		</testsuite>
 	</testsuites>
 	<filter>
